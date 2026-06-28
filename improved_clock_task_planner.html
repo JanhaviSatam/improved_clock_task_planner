@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+body{background:#18e7c1;font-family:Arial;display:flex;flex-direction:column;align-items:center}
+#c{position:relative;width:420px;height:420px;background:#fff;border:8px solid #000;border-radius:30px;margin:20px}
+.num{position:absolute;font:bold 36px Arial;transform:translate(-50%,-50%);z-index:5}
+.task{position:absolute;width:58px;z-index:2}.task input{width:58px;font-size:10px}
+.hand{position:absolute;left:210px;top:210px;transform-origin:0 50%;background:#00dff0;height:6px;border-radius:3px}
+#h{width:90px}#m{width:130px;height:4px}#s{width:150px;height:2px}
+.center{position:absolute;left:202px;top:202px;width:16px;height:16px;background:#00dff0;border-radius:50%}
+</style></head><body><div id=c><div id=h class=hand></div><div id=m class=hand></div><div id=s class=hand></div><div class=center></div></div>
+<button onclick='clr()'>Clear All</button>
+<script>
+let c=document.getElementById('c'),cx=210,cy=210,r=165;
+for(let i=1;i<=12;i++){let a=(i-3)*Math.PI/6,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
+let n=document.createElement('div');n.className='num';n.innerHTML=i;n.style.left=x+'px';n.style.top=y+'px';c.appendChild(n);
+let t=document.createElement('div');t.className='task';t.style.left=(cx+(r-55)*Math.cos(a)-29)+'px';t.style.top=(cy+(r-55)*Math.sin(a)-10)+'px';
+t.innerHTML=`<input id=t${i} placeholder=Task><br><button onclick="done(${i})">Done</button>`;
+c.appendChild(t);}
+function done(i){let e=t=document.getElementById('t'+i);e.style.background='#8f8';e.style.textDecoration='line-through';localStorage['t'+i]=e.value}
+function clr(){for(let i=1;i<=12;i++){let e=document.getElementById('t'+i);e.value='';e.style='';localStorage.removeItem('t'+i)}}
+function tick(){let d=new Date(),s=d.getSeconds()*6,m=d.getMinutes()*6+s/60,h=((d.getHours()%12)*30)+m/12;
+hnd('h',h,90);hnd('m',m,130);hnd('s',s,150)}function hnd(id,a,l){let e=document.getElementById(id);e.style.width=l+'px';e.style.transform='rotate('+a+'deg)'}
+setInterval(tick,1000);tick();
+</script></body></html>
